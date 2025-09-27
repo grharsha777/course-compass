@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourseCompass AI - AI-Powered Course Recommendations</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <div class="nav__content">
+                <div class="nav__logo">
+                    <h2>CourseCompass AI</h2>
+                </div>
+                <div class="nav__menu">
+                    <a href="#home" class="nav__link">Home</a>
+                    <a href="#discover" class="nav__link">Discover</a>
+                    <a href="#analytics" class="nav__link">Analytics</a>
+                    <a href="#advisor" class="nav__link">AI Advisor</a>
+                    <a href="#profile" class="nav__link">Profile</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero__content">
+                <h1 class="hero__title">Find Your Perfect Course with AI</h1>
+                <p class="hero__subtitle">Discover personalized learning paths powered by advanced machine learning and natural language processing</p>
+                <div class="hero__cta">
+                    <button class="btn btn--primary btn--lg" onclick="scrollToSection('discover')">Start Learning</button>
+                    <button class="btn btn--outline btn--lg" onclick="openChatbot()">Ask AI Advisor</button>
+                </div>
+                <div class="hero__stats">
+                    <div class="stat">
+                        <div class="stat__number">50K+</div>
+                        <div class="stat__label">Courses Analyzed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat__number">95%</div>
+                        <div class="stat__label">AI Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat__number">2M+</div>
+                        <div class="stat__label">Reviews Processed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recommendations -->
+    <section class="recommendations">
+        <div class="container">
+            <h2 class="section__title">AI-Powered Recommendations for You</h2>
+            <div class="recommendations__grid" id="recommendationsGrid">
+                <!-- Recommendations will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Discovery -->
+    <section id="discover" class="discovery">
+        <div class="container">
+            <h2 class="section__title">Discover Courses</h2>
+            
+            <!-- Search and Filters -->
+            <div class="discovery__controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search courses with AI..." class="form-control">
+                    <button class="btn btn--primary" onclick="performAISearch()">
+                        <span>🔍</span> AI Search
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <select id="categoryFilter" class="form-control">
+                        <option value="">All Categories</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Artificial Intelligence">AI</option>
+                    </select>
+                    
+                    <select id="difficultyFilter" class="form-control">
+                        <option value="">All Levels</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                    
+                    <select id="priceFilter" class="form-control">
+                        <option value="">All Prices</option>
+                        <option value="0-200">$0 - $200</option>
+                        <option value="200-400">$200 - $400</option>
+                        <option value="400+">$400+</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="course-grid" id="courseGrid">
+                <!-- Courses will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sentiment Analysis Dashboard -->
+    <section class="sentiment-dashboard">
+        <div class="container">
+            <h2 class="section__title">AI Sentiment Analysis Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Overall Review Sentiment</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="sentimentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Aspect-Based Analysis</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="aspectChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card__body">
+                        <h3>AI Quality Scoring</h3>
+                        <div class="quality-metrics">
+                            <div class="metric">
+                                <div class="metric__label">Content Quality</div>
+                                <div class="metric__bar">
+                                    <div class="metric__fill" style="width: 85%"></div>
+                                </div>
+                                <div class="metric__score">85%</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric__label">Instructor Rating</div>
+                                <div class="metric__bar">
+                                    <div class="metric__fill" style="width: 78%"></div>
+                                </div>
+                                <div class="metric__score">78%</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric__label">Value for Money</div>
+                                <div class="metric__bar">
+                                    <div class="metric__fill" style="width: 69%"></div>
+                                </div>
+                                <div class="metric__score">69%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="analytics">
+        <div class="container">
+            <h2 class="section__title">Market Trends & Analytics</h2>
+            <div class="analytics-grid">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Trending Topics</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="trendsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Learning Paths</h3>
+                        <div class="learning-paths" id="learningPaths">
+                            <!-- Learning paths will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Advisor Chatbot -->
+    <section id="advisor" class="advisor">
+        <div class="container">
+            <h2 class="section__title">AI Course Advisor</h2>
+            <div class="chatbot-container">
+                <div class="chatbot">
+                    <div class="chatbot__header">
+                        <div class="chatbot__avatar">🤖</div>
+                        <div class="chatbot__info">
+                            <div class="chatbot__name">CourseCompass AI</div>
+                            <div class="chatbot__status">Online</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chatbot__messages" id="chatMessages">
+                        <div class="message message--bot">
+                            <div class="message__content">
+                                Hello! I'm your AI Course Advisor. Ask me anything about courses, like "What's the best Python course for beginners?" or "Recommend data science courses for career change."
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chatbot__input">
+                        <input type="text" id="chatInput" placeholder="Ask about courses..." class="form-control">
+                        <button class="btn btn--primary" onclick="sendMessage()">Send</button>
+                    </div>
+                    
+                    <div class="chatbot__suggestions">
+                        <div class="suggestion" onclick="askPredefinedQuestion('best python course for data analysis')">
+                            Best Python course for data analysis?
+                        </div>
+                        <div class="suggestion" onclick="askPredefinedQuestion('machine learning for beginners')">
+                            Machine learning for beginners?
+                        </div>
+                        <div class="suggestion" onclick="askPredefinedQuestion('web development career path')">
+                            Web development career path?
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Profile -->
+    <section id="profile" class="profile">
+        <div class="container">
+            <h2 class="section__title">Your Learning Profile</h2>
+            <div class="profile-grid">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Personalization Settings</h3>
+                        <div class="form-group">
+                            <label class="form-label">Career Goal</label>
+                            <select id="careerGoal" class="form-control">
+                                <option value="Data Scientist">Data Scientist</option>
+                                <option value="Web Developer">Web Developer</option>
+                                <option value="AI Engineer">AI Engineer</option>
+                                <option value="Software Engineer">Software Engineer</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Current Skill Level</label>
+                            <select id="skillLevel" class="form-control">
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Time Commitment</label>
+                            <select id="timeCommitment" class="form-control">
+                                <option value="5-10 hours/week">5-10 hours/week</option>
+                                <option value="10-15 hours/week">10-15 hours/week</option>
+                                <option value="15-20 hours/week">15-20 hours/week</option>
+                                <option value="20+ hours/week">20+ hours/week</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn--primary btn--full-width" onclick="updateProfile()">
+                            Update AI Recommendations
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card__body">
+                        <h3>AI Insights</h3>
+                        <div class="insights" id="userInsights">
+                            <!-- AI insights will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explainable AI Modal -->
+    <div class="modal hidden" id="explainModal">
+        <div class="modal__backdrop" onclick="closeModal()"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Why We Recommend This Course</h3>
+                <button class="modal__close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal__body" id="explanationContent">
+                <!-- Explanation content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
